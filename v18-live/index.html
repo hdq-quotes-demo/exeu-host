@@ -41,19 +41,29 @@
         for(var i=0;i<n.childNodes.length;i++) wording(n.childNodes[i]);
       }
 
-      /* 2. Keep the decorative heading rule off the RFQ subtitle line. */
+      /* 2. Keep the decorative heading rule off the RFQ card's own text. */
+      var CARD=['من موردين موثق','أخبرنا بما تحتاجه'];
       function rules(){
-        var targets=[];
+        var leaves=[], boxes=[];
         document.querySelectorAll('div,span,p').forEach(function(e){
           if(e.children.length) return;
-          if(clean(e.textContent).indexOf('من موردين موثق')<0) return;
+          var k=clean(e.textContent);
+          if(!k) return;
           var b=e.getBoundingClientRect();
-          if(b.height>0 && b.height<40 && b.width<340) targets.push(b);
+          if(!b.height) return;
+          var isCard=CARD.some(function(c){ return k.indexOf(c)>=0; });
+          leaves.push({b:b,isCard:isCard});
+          if(isCard) boxes.push(b);
         });
+        if(!boxes.length){ document.querySelectorAll('.hd-ln').forEach(function(ln){ ln.style.visibility=''; }); return; }
         document.querySelectorAll('.hd-ln').forEach(function(ln){
           var r=ln.getBoundingClientRect();
           if(!r.width){ ln.style.visibility=''; return; }
-          var hit=targets.some(function(b){ return r.top < b.bottom-2 && r.bottom > b.top+2 && r.left < b.right && r.right > b.left; });
+          var hit=leaves.some(function(o){
+            var b=o.b;
+            if(o.isCard) return r.top<b.bottom-2 && r.bottom>b.top+2 && r.left<b.right && r.right>b.left;
+            return false;
+          });
           ln.style.visibility = hit ? 'hidden' : '';
         });
       }
