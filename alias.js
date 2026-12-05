@@ -48,7 +48,7 @@ fs.writeFileSync(ep, ej2);
 // Patch 5: inline the site patch (deep-link refresh fix + custom admin sign-in) so no cached URL can go stale.
 const ADMIN_JS = Buffer.from(ADMIN_JS_B64, 'base64').toString('utf8');
 let h2 = fs.readFileSync(hp, 'utf8');
-const inject = '<style>img[alt="EeEu"],img[alt="Exeu"]{max-width:44vw;object-fit:contain}</style><script>' + ADMIN_JS + '</script></head>';
-h2 = h2.replace('</head>', inject);
+const injectSite = '<style>img[alt="EeEu"],img[alt="Exeu"]{max-width:44vw;object-fit:contain}</style><script>' + ADMIN_JS + '</script></head>';
+h2 = h2.replace('</head>', injectSite);
 fs.writeFileSync(hp, h2);
 console.log('logo chars', LOGO_B64.length, 'admin chars', ADMIN_JS.length, 'html', h2.length);
