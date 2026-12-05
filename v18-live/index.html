@@ -21,6 +21,11 @@
             location.replace('/admin-login.html?next='+encodeURIComponent(P));
             return;
           }
+          if(!document.getElementById('exeu-admin-skin')){
+            var sk=document.createElement('script');
+            sk.src='/admin-skin.js'; sk.defer=true; sk.id='exeu-admin-skin-src';
+            document.head.appendChild(sk);
+          }
         }
       }catch(e){}
 
