@@ -1,0 +1,64 @@
+html, body, #root { margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+a { text-decoration: none; color: inherit; }
+
+/* never scroll sideways: clip any element that is wider than the screen */
+html, body { overflow-x: clip; max-width: 100%; }
+html, body { overscroll-behavior-x: none; }
+video::-webkit-media-controls,video::-webkit-media-controls-enclosure,video::-webkit-media-controls-panel{display:none!important}
+video{-webkit-user-select:none;user-select:none}
+@keyframes hUl{from{background-size:0 3px}to{background-size:56px 3px}}
+@keyframes hUs{0%,100%{background-size:56px 3px}50%{background-size:84px 3px}}
+h1,h2{background:linear-gradient(90deg,#C0922B,#E3BC5B) no-repeat 0 100%;background-size:56px 3px;padding-bottom:7px;animation:hUl .9s ease-out both,hUs 3.6s ease-in-out .9s infinite}
+@media (prefers-reduced-motion:reduce){h1,h2{animation:none}}
+html[dir=rtl] h1,html[dir=rtl] h2{background-position:100% 100%}
+
+/* soft fade at both edges of horizontal scrollers. Off on iOS/WebKit touch devices, where mask-image on scroll containers broke card heights. */
+@supports not (-webkit-touch-callout: none){
+.hs-slider,.hd-sl,.cs-scroll,.fade-x{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent 100%)}
+.cs-scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 84px,#000 calc(100% - 84px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 84px,#000 calc(100% - 84px),transparent 100%)}
+}
+
+/* ---- phone bottom bar: navy glossy, always lit, light sweep, gently animated icons ---- */
+.pt-bar{position:fixed;left:12px;right:12px;z-index:40;display:flex;box-sizing:border-box;isolation:isolate;border-radius:30px;background:linear-gradient(180deg,#1A4A86 0%,#0F3363 55%,#0A2447 100%);border:1px solid rgba(255,255,255,.14);animation:ptGlowBar 3.4s ease-in-out infinite;box-shadow:0 10px 26px rgba(8,30,54,.42),0 0 18px rgba(192,146,43,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+.pt-bar::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(100deg,rgba(255,255,255,0) 0,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 100%) -60% 0/38% 100% no-repeat,linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 50%);animation:ptSweep 4s ease-in-out infinite}
+.pt-orb{position:absolute;z-index:1;top:-19px;width:56px;height:56px;margin-inline-start:-28px;border-radius:50%;box-sizing:border-box;border:3px solid #fff;background:radial-gradient(circle at 50% 30%,#D9B45B,#8A6414 70%);transition:inset-inline-start .5s cubic-bezier(.34,1.45,.5,1),opacity .2s;animation:ptHalo 2.6s ease-in-out infinite;pointer-events:none}
+.pt-tab{position:relative;z-index:2;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;background:none;font-family:inherit;cursor:pointer;text-decoration:none;color:#fff;font-size:11px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent}
+.pt-tab svg{color:#E3EDFA;animation:ptFloat 3.2s ease-in-out infinite}
+.pt-on{font-weight:800}
+.pt-on svg{color:#fff;transform:translateY(-13px);animation:ptRise 3.2s ease-in-out infinite;transition:transform .3s}
+.pt-on span{margin-top:3px}
+.pt-badge{position:absolute;top:10px;inset-inline-start:54%;width:9px;height:9px;border-radius:50%;background:#C0922B;box-shadow:0 0 0 2px #0F3363,0 0 8px rgba(192,146,43,.9)}
+@keyframes ptSweep{0%{background-position:-60% 0,0 0}70%,100%{background-position:170% 0,0 0}}
+@keyframes ptGlowBar{0%,100%{box-shadow:0 10px 26px rgba(8,30,54,.42),0 0 12px rgba(192,146,43,.2),inset 0 1px 0 rgba(255,255,255,.28)}50%{box-shadow:0 10px 26px rgba(8,30,54,.42),0 0 24px rgba(192,146,43,.45),inset 0 1px 0 rgba(255,255,255,.36)}}
+@keyframes ptFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes ptRise{0%,100%{transform:translateY(-13px)}50%{transform:translateY(-15px)}}
+@keyframes ptHalo{0%,100%{box-shadow:0 0 12px 1px rgba(192,146,43,.55),0 5px 12px rgba(0,0,0,.3)}50%{box-shadow:0 0 22px 5px rgba(192,146,43,.9),0 5px 12px rgba(0,0,0,.3)}}
+@media (prefers-reduced-motion:reduce){.pt-bar,.pt-bar::before,.pt-orb,.pt-tab svg,.pt-on svg{animation:none}}
+
+/* phone: no edge fade on the horizontal sliders (read as a shadow band on both sides) */
+@media (max-width:760px){.hs-slider,.hd-sl,.cs-scroll,.fade-x{-webkit-mask-image:none!important;mask-image:none!important}}
+
+.fl-pulse{animation:flPulse 3.4s ease-in-out .9s infinite}
+@keyframes flPulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.5)}}
+@media (prefers-reduced-motion:reduce){.fl-pulse{animation:none}}
+.pt-badge{width:auto!important;height:17px!important;min-width:17px;padding:0 4px;box-sizing:border-box;border-radius:9px!important;background:#C0922B!important;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;text-shadow:none;top:3px!important;inset-inline-start:calc(50% + 2px)!important;z-index:3;line-height:1}
+.ny-spark{position:absolute;border-radius:50%;background:#F2DFA6;box-shadow:0 0 8px 2px rgba(227,188,91,.7);opacity:.25;animation:nySpark 3.2s ease-in-out infinite;pointer-events:none}
+.ny-year{filter:drop-shadow(0 0 10px rgba(192,146,43,.45));animation:nyGlow 3.6s ease-in-out infinite}
+.ny-cta{animation:nyPulse 2.8s ease-in-out infinite}
+@keyframes nySpark{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes nyGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(192,146,43,.35))}50%{filter:drop-shadow(0 0 16px rgba(192,146,43,.7))}}
+@keyframes nyPulse{0%,100%{box-shadow:0 0 0 0 rgba(192,146,43,.45)}50%{box-shadow:0 0 0 8px rgba(192,146,43,0)}}
+@media (prefers-reduced-motion:reduce){.ny-spark,.ny-year,.ny-cta{animation:none}.ny-spark{opacity:.6}}
+.pt-tab{padding-bottom:2px}
+.pt-bar,.pt-bar *{font-family:Cairo,Inter,sans-serif}
+.cam-chip{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#FBF3DC,#FFE0CC);color:#8A6414;font-weight:800;font-size:13px;padding:7px 11px;border-radius:12px;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1.5px rgba(192,146,43,.35) inset,0 3px 10px rgba(192,146,43,.18);animation:camGlow 3.2s ease-in-out infinite}
+.scn-cam{background:linear-gradient(135deg,#F6EAC6,#EDDA9E)!important;border-radius:12px!important;box-shadow:0 0 0 1.5px rgba(192,146,43,.55) inset,0 3px 10px rgba(192,146,43,.28);animation:camGlow 3.2s ease-in-out infinite;display:block}
+.scn-cam::after{content:'';position:absolute;inset:0;margin:auto;width:20px;height:20px;background:#C0922B;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes camGlow{0%,100%{box-shadow:0 0 0 1.5px rgba(192,146,43,.45) inset,0 3px 8px rgba(192,146,43,.15)}50%{box-shadow:0 0 0 1.5px rgba(192,146,43,.8) inset,0 3px 14px rgba(192,146,43,.4)}}
+@media (prefers-reduced-motion:reduce){.cam-chip,.scn-cam{animation:none}}
+.scn-cam{background:linear-gradient(135deg,#E3BC5B,#C0922B)!important;box-shadow:0 0 0 2px #fff inset,0 4px 14px rgba(192,146,43,.55)!important;animation:camPulse 2.2s ease-in-out infinite!important}
+.scn-cam::after{background:#fff!important;width:22px!important;height:22px!important}
+@keyframes camPulse{0%,100%{transform:scale(1);outline:0 solid rgba(192,146,43,.45);outline-offset:0}50%{transform:scale(1.07);outline:7px solid rgba(192,146,43,0);outline-offset:2px}}
+.cam-chip{background:linear-gradient(135deg,#E3BC5B,#C0922B)!important;color:#fff!important;box-shadow:0 4px 14px rgba(192,146,43,.5)!important}
+.cam-chip svg{stroke:#fff!important}
