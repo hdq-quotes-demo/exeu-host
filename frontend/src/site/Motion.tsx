@@ -21,7 +21,7 @@ export function useHeadingUnderlines(dep: unknown) {
       h.classList.add('uline');
       if (h.classList.contains('in')) return;
       const r = h.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) h.classList.add('in');
+      if (r.top < window.innerHeight) h.classList.add('in');
     });
     mark();
     const hs = Array.from(document.querySelectorAll<HTMLElement>('h2, .ftitle')).filter((h) => !h.closest('[data-nouline]'));
