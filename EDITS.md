@@ -18,3 +18,6 @@ Reverted (no net change): an 84px then 184px spacer under the phone home content
 Open items from her, not yet done: notifications bell restore and wiring, RFQ card rule crossing the subtitle, German and Swedish locales with a language dropdown, role label مستورد -> مصنع.
 
 Resolved without a change: the admin sign-in page she circled ("دخول الإدارة" + old wordmark) does not exist in her source; /ar/admin-console goes to her own /ar/sign-in with the new emblem. Her screenshot predates the deploy of her source.
+
+## Languages (v1.8)
+Her German and Swedish are a runtime translation layer, not source resources: translation-layer/ now holds xl.tpl.js, xlsw.js, dict.json and tr/*.tsv (696 phrases, en -> de/sv) copied from her v1.8 release. They translate the English UI at runtime and are excluded on admin pages. Porting them into the React source is pending; nothing in this branch uses them yet.
