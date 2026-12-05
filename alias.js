@@ -31,3 +31,10 @@ fs.writeFileSync(ep, ej);
 // Patch 2: the gateway logo file name used by the live bundle.
 const img = path.join(out, 'img');
 if (!fs.existsSync(path.join(img, 'footer-logo-5.png')) && fs.existsSync(path.join(img, 'footer-logo-brand.png'))) fs.copyFileSync(path.join(img, 'footer-logo-brand.png'), path.join(img, 'footer-logo-5.png'));
+// Patch 3: admin sign-in shows only the login form (no registration block). Applies when the visit started from the admin console or ?admin=1.
+const hp = path.join(out, 'index.html');
+let html = fs.readFileSync(hp, 'utf8');
+const inject = "<script>(function(){var K='exeu.adminlogin',p=location.pathname;if(/^\\/(ar|en)\\/admin-console/.test(p)||/[?&]admin=1/.test(location.search))sessionStorage.setItem(K,'1');else if(!/sign-in/.test(p)&&!/\\/admin/.test(p))sessionStorage.removeItem(K);function hide(){if(sessionStorage.getItem(K)!=='1'||!/sign-in/.test(location.pathname))return;var d=document.querySelectorAll('div');for(var i=0;i<d.length;i++){var e=d[i],t=(e.innerText||'').trim();if(t.indexOf('\\u062c\\u062f\\u064a\\u062f \\u0639\\u0644\\u0649')===0&&t.length<120&&getComputedStyle(e).position==='fixed')e.style.display='none';}}new MutationObserver(hide).observe(document.documentElement,{childList:true,subtree:true});setInterval(hide,300);})();</script>";
+if (html.indexOf('</head>') < 0) { console.error('no head'); process.exit(1); }
+html = html.replace('</head>', inject + '</head>');
+fs.writeFileSync(hp, html);
