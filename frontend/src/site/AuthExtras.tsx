@@ -166,7 +166,7 @@ export function SignUpBlock({ lang, onRegister, mobile }: { lang: Lang; onRegist
   const en = lang === 'en';
   const b = { flex: 1, padding: '10px 8px', borderRadius: 10, fontSize: 15, fontWeight: 800, fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' } as const;
   return (
-    <div style={{ position: 'fixed', left: 0, right: 0, bottom: mobile ? 68 : 0, zIndex: 960, direction: en ? 'ltr' : 'rtl', fontFamily: 'Cairo, Inter, sans-serif', background: '#fff', borderTop: '1px solid #E3E8EF', boxShadow: '0 -4px 16px rgba(15,42,71,.12)', padding: '10px 14px' }}>
+    <div style={{ position: 'fixed', left: 0, right: 0, bottom: mobile ? 82 : 0, zIndex: 960, direction: en ? 'ltr' : 'rtl', fontFamily: 'Cairo, Inter, sans-serif', background: '#fff', borderTop: '1px solid #E3E8EF', boxShadow: '0 -4px 16px rgba(15,42,71,.12)', padding: '10px 14px' }}>
       <div style={{ maxWidth: 620, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
         <b style={{ color: NAVY, fontSize: 15, flex: '1 1 100%', textAlign: 'center' }}>{en ? 'New to Exeu? Create a free account' : 'جديد على إكسيو؟ أنشئ حسابًا مجانًا'}</b>
         <button onClick={() => onRegister('Buyer')} style={{ ...b, background: ORANGE, color: '#fff', border: 0 }}>{en ? 'Sign up as buyer' : 'تسجيل كمشتري'}</button>

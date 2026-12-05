@@ -25,7 +25,7 @@ export default function Gateway({ onDone }: { force?: boolean; onDone?: () => vo
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 28, background: 'url(/img/frieze.svg) repeat-x', backgroundSize: 'auto 28px', pointerEvents: 'none' }} />
       <img src="/img/nef.webp" alt="" style={{ position: 'absolute', left: '50%', bottom: 24, transform: 'translateX(-50%)', width: 'min(340px,80vw)', opacity: .32, pointerEvents: 'none' }} />
       <div dir="ltr" style={{ display: 'inline-flex', gap: 2, background: '#eef3fb', border: '1.5px solid #d5e0f3', borderRadius: 22, padding: 3, marginBottom: 12 }}>{sw('en', 'EN')}{sw('ar', 'عربي')}</div>
-      <img src="/img/footer-logo-5.png" alt="Exeu" style={{ width: 'min(230px,56vw)', height: 'auto', position: 'relative' }} />
+      <img src="/img/footer-logo-5.png" alt="Exeu" style={{ width: 'min(230px,40vw)', height: 'auto', position: 'relative' }} />
       <h1 style={{ color: NAVY, fontSize: 21, margin: '10px 0 16px', textAlign: 'center' }}>{en ? 'Choose how to enter' : 'اختر نوع دخولك'}</h1>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', maxWidth: 440 }}>
         {cards.map((c) => (
