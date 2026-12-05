@@ -11,34 +11,11 @@
     <script type="module" crossorigin src="/assets/1-index-xl2.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-Bn1-rw0m.css">
     <script>
-    /* Keep the decorative heading rule off body text: hide only a rule that lands on the
-       RFQ subtitle line instead of sitting under its heading. */
     (function(){
-      var RX=/^\s*\u200f?عروض من موردين موثقين/i;
-      function fix(){
-        var targets=[];
-        document.querySelectorAll('div,span,p').forEach(function(e){
-          if(e.children.length) return;
-          if(!RX.test(e.textContent||'')) return;
-          var b=e.getBoundingClientRect();
-          if(b.height>0 && b.height<40) targets.push(b);
-        });
-        document.querySelectorAll('.hd-ln').forEach(function(ln){
-          var r=ln.getBoundingClientRect();
-          if(!r.width){ ln.style.visibility=''; return; }
-          var hit=targets.some(function(b){ return r.top < b.bottom-2 && r.bottom > b.top+2 && r.left < b.right && r.right > b.left; });
-          ln.style.visibility = hit ? 'hidden' : '';
-        });
-      }
-      var t; function soon(){ clearTimeout(t); t=setTimeout(fix,150); }
-      if(document.readyState!=='loading') soon(); else document.addEventListener('DOMContentLoaded',soon);
-      window.addEventListener('load',soon); window.addEventListener('resize',soon); window.addEventListener('scroll',soon,{passive:true});
-      new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});
-    })();
-    </script>
-    <script>
-    /* Display wording: the supplier side is the factory side. Text only - routes, roles and API names unchanged. */
-    (function(){
+      var BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+      var clean=function(t){ return (t||'').replace(BIDI,'').trim(); };
+
+      /* 1. Wording: the supplier side reads as the factory side. Text only. */
       var MAP={
         'للموردين':'للمصانع',
         'كن موردًا':'كن مصنعًا',
@@ -52,21 +29,38 @@
         'Für Lieferanten':'Für Hersteller',
         'För leverantörer':'För tillverkare'
       };
-      function walk(n){
+      function wording(n){
         if(n.nodeType===3){
-          var t=n.nodeValue, k=t.trim();
+          var raw=n.nodeValue, k=clean(raw);
           if(!k) return;
-          var rep=MAP[k];
-          if(rep!==undefined){ if(rep!==k) n.nodeValue=t.replace(k,rep); return; }
+          if(MAP[k]!==undefined){ if(MAP[k]!==k) n.nodeValue=raw.replace(k,MAP[k]); }
           return;
         }
         if(n.nodeType!==1) return;
         if(/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(n.tagName)) return;
-        for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]);
+        for(var i=0;i<n.childNodes.length;i++) wording(n.childNodes[i]);
       }
-      var t; function soon(){ clearTimeout(t); t=setTimeout(function(){ walk(document.body); },150); }
+
+      /* 2. Keep the decorative heading rule off the RFQ subtitle line. */
+      function rules(){
+        var targets=[];
+        document.querySelectorAll('div,span,p').forEach(function(e){
+          if(e.children.length) return;
+          if(clean(e.textContent).indexOf('من موردين موثق')<0) return;
+          var b=e.getBoundingClientRect();
+          if(b.height>0 && b.height<40 && b.width<340) targets.push(b);
+        });
+        document.querySelectorAll('.hd-ln').forEach(function(ln){
+          var r=ln.getBoundingClientRect();
+          if(!r.width){ ln.style.visibility=''; return; }
+          var hit=targets.some(function(b){ return r.top < b.bottom-2 && r.bottom > b.top+2 && r.left < b.right && r.right > b.left; });
+          ln.style.visibility = hit ? 'hidden' : '';
+        });
+      }
+
+      var t; function soon(){ clearTimeout(t); t=setTimeout(function(){ wording(document.body); rules(); },150); }
       if(document.readyState!=='loading') soon(); else document.addEventListener('DOMContentLoaded',soon);
-      window.addEventListener('load',soon);
+      window.addEventListener('load',soon); window.addEventListener('resize',soon); window.addEventListener('scroll',soon,{passive:true});
       new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});
     })();
     </script>
