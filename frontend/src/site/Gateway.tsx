@@ -29,7 +29,7 @@ export default function Gateway({ onDone }: { force?: boolean; onDone?: () => vo
       <h1 style={{ color: NAVY, fontSize: 21, margin: '10px 0 16px', textAlign: 'center' }}>{en ? 'Choose how to enter' : 'اختر نوع دخولك'}</h1>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', maxWidth: 440 }}>
         {cards.map((c) => (
-          <a key={c.k} href={c.href} onClick={(e) => { e.preventDefault(); if (c.k === 'visitor') sessionStorage.setItem('exeu.visitor', '1'); onDone?.(); navigate(c.href); }} style={{ display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(255,255,255,.97)', border: '2px solid #D9B65A', borderRadius: 14, padding: '10px 16px', textDecoration: 'none', boxShadow: '0 6px 20px rgba(10,50,112,.08)' }}>
+          <a key={c.k} href={c.href} onClick={(e) => { e.preventDefault(); sessionStorage.setItem('exeu.entry', '1'); if (c.k === 'visitor') sessionStorage.setItem('exeu.visitor', '1'); onDone?.(); navigate(c.href); }} style={{ display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(255,255,255,.97)', border: '2px solid #D9B65A', borderRadius: 14, padding: '10px 16px', textDecoration: 'none', boxShadow: '0 6px 20px rgba(10,50,112,.08)' }}>
             <span style={{ width: 46, height: 46, borderRadius: 13, background: c.k === 'visitor' ? '#FFF1E4' : '#E7EFFB', display: 'grid', placeItems: 'center', flex: 'none' }}>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={c.k === 'visitor' ? ORANGE : NAVY} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={c.icon} /></svg>
             </span>

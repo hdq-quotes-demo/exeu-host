@@ -28,7 +28,7 @@ import { ArticlesPage, ArticlePage, CustomPageView, PageGate } from './site/Arti
 import { ImageSearchPage } from './site/ImageSearch';
 
 export default function App() {
-  const [gw, setGw] = useState(() => !/^\/(?:[a-z]{2}\/)?(admin|supplier-dashboard|supplier-welcome|reset-password|welcome)|^\/$/.test(window.location.pathname));
+  const [gw, setGw] = useState(() => !sessionStorage.getItem('exeu.entry') && !/^\/(?:[a-z]{2}\/)?(admin|supplier-dashboard|supplier-welcome|reset-password|welcome)|^\/$/.test(window.location.pathname));
   return (
     <>
     {gw && <div style={{ position: 'fixed', inset: 0, zIndex: 99990, overflow: 'auto', background: '#fff' }}><Gateway onDone={() => setGw(false)} /></div>}
