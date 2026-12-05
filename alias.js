@@ -21,3 +21,13 @@ for (const n of names) {
   else if (/-[A-Za-z0-9_\-]{8}\./.test(n)) miss.push(n);
 }
 console.log('aliases', made, 'missing', miss.length, miss.slice(0, 10));
+// Patch 1: the entry gateway overlay must not cover the sign-in page (admin opens the sign-in form directly).
+const ep = path.join(out, 'assets/1-index-xl2.js');
+let ej = fs.readFileSync(ep, 'utf8');
+const needle = '(admin|supplier-dashboard|supplier-welcome|reset-password|welcome)';
+if (ej.split(needle).length !== 2) { console.error('gate pattern not found exactly once'); process.exit(1); }
+ej = ej.replace(needle, '(admin|sign-in|supplier-dashboard|supplier-welcome|reset-password|welcome)');
+fs.writeFileSync(ep, ej);
+// Patch 2: the gateway logo file name used by the live bundle.
+const img = path.join(out, 'img');
+if (!fs.existsSync(path.join(img, 'footer-logo-5.png')) && fs.existsSync(path.join(img, 'footer-logo-brand.png'))) fs.copyFileSync(path.join(img, 'footer-logo-brand.png'), path.join(img, 'footer-logo-5.png'));
