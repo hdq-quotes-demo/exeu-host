@@ -14,12 +14,23 @@ const CSS = `
 export function useHeadingUnderlines(dep: unknown) {
   useEffect(() => {
     if (!document.getElementById('uline-css')) { const s = document.createElement('style'); s.id = 'uline-css'; s.textContent = CSS; document.head.appendChild(s); }
+    /* Safety net: the footer columns re-render once the menu/pages data arrives, so headings that
+       appear later were never observed and their gold line stayed invisible. Mark anything on screen. */
+    const mark = () => Array.from(document.querySelectorAll<HTMLElement>('h2, .ftitle')).forEach((h) => {
+      if (h.closest('[data-nouline]')) return;
+      h.classList.add('uline');
+      if (h.classList.contains('in')) return;
+      const r = h.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) h.classList.add('in');
+    });
+    mark();
     const hs = Array.from(document.querySelectorAll<HTMLElement>('h2, .ftitle')).filter((h) => !h.closest('[data-nouline]'));
-    hs.forEach((h) => h.classList.add('uline'));
     if (!('IntersectionObserver' in window)) { hs.forEach((h) => h.classList.add('in')); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.6 });
     hs.forEach((h) => io.observe(h));
-    return () => io.disconnect();
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    return () => { io.disconnect(); window.removeEventListener('scroll', mark); window.removeEventListener('resize', mark); };
   }, [dep]);
 }
 
