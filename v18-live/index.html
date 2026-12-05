@@ -12,6 +12,18 @@
     <link rel="stylesheet" crossorigin href="/assets/index-Bn1-rw0m.css">
     <script>
     (function(){
+      /* 0. Admin entry: no admin session means the dedicated admin sign-in page. */
+      try{
+        var P=location.pathname;
+        if(/^\/(ar|en)\/admin/.test(P)){
+          var s=null; try{ s=JSON.parse(localStorage.getItem('exeu.session')||'null'); }catch(e){}
+          if(!s || !s.user || s.user.role!=='Admin'){
+            location.replace('/admin-login.html?next='+encodeURIComponent(P));
+            return;
+          }
+        }
+      }catch(e){}
+
       var BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
       var clean=function(t){ return (t||'').replace(BIDI,'').trim(); };
 

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول الإدارة | إكسيو</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="theme-color" content="#0B2F62">
+<style>
+  :root{--ink:#0B2F62;--gold:#C0922B;--gold2:#E3BC5B;--line:#E7D9B4;--cream:#FBF7EE}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{min-height:100vh;background:linear-gradient(180deg,#FDFBF4 0%,#F7F1E2 60%,#FBF7EE 100%);
+       font-family:Cairo,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+       display:flex;flex-direction:column;align-items:center;padding:18px 16px 40px}
+  .lang{position:absolute;top:14px;left:16px;display:flex;align-items:center;background:#fff;
+        border:1px solid var(--line);border-radius:999px;overflow:hidden;box-shadow:0 1px 3px rgba(11,47,98,.08)}
+  .lang button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:800;color:#8A7A50;
+        padding:7px 14px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .card{width:100%;max-width:420px;margin:64px auto 0;background:#fff;border:1px solid rgba(192,146,43,.38);
+        border-radius:18px;padding:26px 20px 22px;box-shadow:0 10px 30px rgba(11,47,98,.10)}
+  .emblem{display:block;width:132px;height:auto;margin:0 auto 10px}
+  h1{margin:0;font-size:25px;line-height:1.35;font-weight:800;text-align:center;color:var(--ink)}
+  .rule{width:96px;height:4px;border-radius:4px;margin:10px auto 0;
+        background:linear-gradient(90deg,var(--gold),var(--gold2))}
+  .sub{margin:12px 0 4px;text-align:center;font-size:15px;color:#A98A3E}
+  label{display:block;margin:16px 0 7px;font-size:14px;font-weight:800;color:var(--ink);text-align:start}
+  .field{position:relative}
+  input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:#FDFBF4;
+        padding:0 14px;font:inherit;font-size:15px;color:var(--ink);outline:none}
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,146,43,.14)}
+  input[type="password"]{padding-inline-end:64px}
+  .eye{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:8px;border:0;background:transparent;
+       font:inherit;font-size:13px;font-weight:700;color:#8A7A50;cursor:pointer;padding:8px}
+  .go{width:100%;height:52px;margin-top:22px;border:0;border-radius:12px;cursor:pointer;
+      background:linear-gradient(180deg,var(--gold2),var(--gold));color:#fff;font:inherit;font-size:17px;font-weight:800;
+      box-shadow:0 6px 16px rgba(192,146,43,.32)}
+  .go[disabled]{opacity:.75;cursor:default}
+  .forgot{display:block;margin:16px auto 2px;text-align:center;font-size:14px;color:#8A7A50;text-decoration:none}
+  .err{min-height:20px;margin:10px 0 0;text-align:center;font-size:13.5px;font-weight:700;color:#B3261E}
+</style>
+</head>
+<body>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+  </div>
+
+  <main class="card">
+    <img class="emblem" src="/img/footer-logo-5.png" alt="EXEU">
+    <h1 id="title">دخول الإدارة</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="sub" id="sub">لوحة تحكم إكسيو</p>
+
+    <form id="f" novalidate>
+      <label for="email" id="lbl-email">البريد الإلكتروني</label>
+      <div class="field"><input id="email" name="email" type="email" autocomplete="username" dir="ltr" required></div>
+
+      <label for="pass" id="lbl-pass">كلمة المرور</label>
+      <div class="field">
+        <input id="pass" name="password" type="password" autocomplete="current-password" dir="ltr" required>
+        <button class="eye" type="button" id="eye" aria-label="إظهار كلمة المرور">إظهار</button>
+      </div>
+
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" id="go" type="submit">تسجيل الدخول</button>
+      <a class="forgot" id="forgot" href="/ar/forgot">نسيت كلمة المرور؟</a>
+    </form>
+  </main>
+
+<script>
+(function(){
+  var T={
+    ar:{title:'دخول الإدارة',sub:'لوحة تحكم إكسيو',email:'البريد الإلكتروني',pass:'كلمة المرور',show:'إظهار',hide:'إخفاء',go:'تسجيل الدخول',wait:'جارٍ الدخول...',forgot:'نسيت كلمة المرور؟',bad:'البريد أو كلمة المرور غير صحيحة.',notAdmin:'هذا الحساب ليس حساب إدارة.',empty:'اكتب البريد وكلمة المرور.'},
+    en:{title:'Admin sign-in',sub:'Exeu control panel',email:'Email',pass:'Password',show:'Show',hide:'Hide',go:'Sign in',wait:'Signing in...',forgot:'Forgot your password?',bad:'Wrong email or password.',notAdmin:'This account is not an admin account.',empty:'Enter your email and password.'}
+  };
+  var lang=(new URLSearchParams(location.search).get('lang')==='en')?'en':'ar';
+  var $=function(id){return document.getElementById(id)};
+  function apply(){
+    var t=T[lang];
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+    $('title').textContent=t.title; $('sub').textContent=t.sub;
+    $('lbl-email').textContent=t.email; $('lbl-pass').textContent=t.pass;
+    $('go').textContent=t.go; $('forgot').textContent=t.forgot;
+    $('forgot').href='/'+lang+'/forgot';
+    $('eye').textContent=($('pass').type==='password')?t.show:t.hide;
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===lang));
+    });
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click',function(){ lang=b.getAttribute('data-lang'); $('err').textContent=''; apply(); });
+  });
+  $('eye').addEventListener('click',function(){
+    var p=$('pass'); p.type=(p.type==='password')?'text':'password'; apply();
+  });
+  $('f').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var t=T[lang], e=$('email').value.trim(), p=$('pass').value;
+    $('err').textContent='';
+    if(!e||!p){ $('err').textContent=t.empty; return; }
+    $('go').disabled=true; $('go').textContent=t.wait;
+    try{
+      var r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})});
+      var data=null; try{ data=await r.json(); }catch(_){}
+      if(!r.ok) throw new Error((data&&(data.message||data.error))||t.bad);
+      if(!data||!data.user||data.user.role!=='Admin'){ $('err').textContent=t.notAdmin; $('go').disabled=false; $('go').textContent=t.go; return; }
+      localStorage.setItem('exeu.session',JSON.stringify(data));
+      var next=new URLSearchParams(location.search).get('next');
+      location.href=(next&&/^\/(ar|en)\/admin/.test(next))?next:('/'+lang+'/admin-console/overview');
+    }catch(err){
+      $('err').textContent=String(err&&err.message||t.bad);
+      $('go').disabled=false; $('go').textContent=t.go;
+    }
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
