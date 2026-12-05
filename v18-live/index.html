@@ -65,7 +65,7 @@
           if(!b.height) return;
           var isCard=CARD.some(function(c){ return k.indexOf(c)>=0; });
           if(isCard && b.height<44) band={top:b.top-10, bottom:b.bottom+240};
-          leaves.push({b:b,isCard:isCard});
+          leaves.push({b:b,isCard:isCard,el:e});
         });
         if(!band){ document.querySelectorAll('.hd-ln').forEach(function(ln){ ln.style.visibility=''; }); return; }
         document.querySelectorAll('.hd-ln').forEach(function(ln){
@@ -78,6 +78,16 @@
             return r.top<b.bottom-2 && r.bottom>b.top+2 && r.left<b.right && r.right>b.left;
           });
           ln.style.visibility = hit ? 'hidden' : '';
+        });
+        /* lift the card's stat labels clear of the card's bottom edge */
+        var names=['\u0637\u0644\u0628\u0627\u062a','\u0623\u0635\u0646\u0627\u0641','\u0645\u0635\u0627\u0646\u0639'];
+        leaves.forEach(function(o){
+          var b=o.b;
+          if(b.top<band.top||b.bottom>band.bottom) return;
+          var el=o.el; if(!el||!el.style) return;
+          var t=clean(el.textContent);
+          if(names.indexOf(t)<0) return;
+          el.style.transform='translateY(-12px)';
         });
       }
 
