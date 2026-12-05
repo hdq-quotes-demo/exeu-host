@@ -1,0 +1,1 @@
+Hashed runtime images (product/seed photos and Figma-exported scene photos) are content served from the live host under /img/. Re-download them from the live site or copy from the hosting file manager. All code, scenes (frontend/src/design/scenes), design SVGs, logos and named assets are included.
