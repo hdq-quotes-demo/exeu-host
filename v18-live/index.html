@@ -36,6 +36,40 @@
       new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});
     })();
     </script>
+    <script>
+    /* Display wording: the supplier side is the factory side. Text only - routes, roles and API names unchanged. */
+    (function(){
+      var MAP={
+        'للموردين':'للمصانع',
+        'كن موردًا':'كن مصنعًا',
+        'كن موردا':'كن مصنعا',
+        'لوحة المورد':'لوحة المصنع',
+        'مورد':'مصانع',
+        'For suppliers':'For manufacturers',
+        'Suppliers':'Manufacturers',
+        'Become a supplier':'Become a manufacturer',
+        'Supplier dashboard':'Manufacturer dashboard',
+        'Für Lieferanten':'Für Hersteller',
+        'För leverantörer':'För tillverkare'
+      };
+      function walk(n){
+        if(n.nodeType===3){
+          var t=n.nodeValue, k=t.trim();
+          if(!k) return;
+          var rep=MAP[k];
+          if(rep!==undefined){ if(rep!==k) n.nodeValue=t.replace(k,rep); return; }
+          return;
+        }
+        if(n.nodeType!==1) return;
+        if(/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(n.tagName)) return;
+        for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]);
+      }
+      var t; function soon(){ clearTimeout(t); t=setTimeout(function(){ walk(document.body); },150); }
+      if(document.readyState!=='loading') soon(); else document.addEventListener('DOMContentLoaded',soon);
+      window.addEventListener('load',soon);
+      new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});
+    })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
