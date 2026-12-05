@@ -10,6 +10,33 @@
     <title>إكسيو | Exeu</title>
     <script type="module" crossorigin src="/assets/1-index-xl2.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-Bn1-rw0m.css">
+    <script>
+    /* Keep the decorative heading rule off body text: hide any .hd-ln that lands on a
+       subtitle line instead of sitting under its heading. */
+    (function(){
+      var RX=/عروض من موردين موثقين|24 ساعة|Offers from verified/i;
+      function fix(){
+        document.querySelectorAll('.hd-ln').forEach(function(ln){
+          var r=ln.getBoundingClientRect(); if(!r.width) return;
+          var hit=false;
+          var els=document.querySelectorAll('div,span,p');
+          for(var i=0;i<els.length;i++){
+            var e=els[i];
+            if(e.children.length>1) continue;
+            if(!RX.test(e.textContent||'')) continue;
+            var b=e.getBoundingClientRect();
+            if(!b.height) continue;
+            if(r.top < b.bottom-2 && r.bottom > b.top+2 && r.left < b.right && r.right > b.left){ hit=true; break; }
+          }
+          ln.style.visibility = hit ? 'hidden' : '';
+        });
+      }
+      var t; function soon(){ clearTimeout(t); t=setTimeout(fix,120); }
+      if(document.readyState!=='loading') soon(); else document.addEventListener('DOMContentLoaded',soon);
+      window.addEventListener('load',soon); window.addEventListener('resize',soon); window.addEventListener('scroll',soon,{passive:true});
+      new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true});
+    })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

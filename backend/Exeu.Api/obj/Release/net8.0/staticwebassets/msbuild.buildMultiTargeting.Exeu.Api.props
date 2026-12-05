@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/Exeu.Api.props" />
+</Project>
