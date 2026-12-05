@@ -188,7 +188,7 @@ function DesignPageInner() {
           <FlowScale fit={fit} w={ref.w} top={(stickyH + SH) * fit + bn}>
             <HomeMobileSections lang={l} rects={catRectOf(current0a!)!} flow={{ startY: stickyH, footY: FOOT_Y[390], total: flowBase.h, tail: <HomeSections lang={l} w={390} top={0} flow />, band: (a: number, b: number) => { const a0 = Math.max(a, stickyH); return b > a0 ? <SceneView scene={sliceOf(flowBase, a0, b)} onHotspot={hotMain} hrefFor={hrefMain} overlay={<div style={{ position: 'absolute', left: 0, top: -a0, width: 390 }}>{overrides?.layer}{widgets.overlay}{icons.layer}{<HeadingLines scene={flowBase} lang={l} mob />}</div>} hideText={widgets.hideText} overrides={icons.ov} /> : null; } }} />
           </FlowScale>
-          <div aria-hidden style={{ height: 84 }} />
+          <div aria-hidden style={{ height: 184, background: '#071C33' }} />
         </>)}
         {current && !phoneFlow && (
           <div style={{ transform: `scale(${fit})`, transformOrigin: '0 0', width: ref.w, height: strip ? current.h : ref.h, direction: 'ltr', ...(strip ? { position: 'absolute', left: 0, top: 0, clipPath: `inset(${stickyH}px 0 0 0)`, marginTop: SH * fit + bn + nyH } : {}) }}>
